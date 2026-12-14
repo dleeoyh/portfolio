@@ -1,0 +1,937 @@
+/* 01. 공통 디자인 토큰 — 색상 및 타이포그래피 */
+:root {
+    --background: #FFFFFF;
+    --sidebar: #F9F8F7;
+    --primary: #575653;
+    --secondary: #A5A29E;
+    --text: #2C2C2B;
+    --white: #FFFFFF;
+    --border: #E6E5E3;
+    --muted: #85837F;
+    --line: #CDCBC8;
+    --scrollbar: #D0CECC;
+    --transparent: transparent;
+    --shadow-color: rgba(44, 44, 43, 0.12);
+    
+    --font-family: "Pretendard", "Malgun Gothic", sans-serif;
+    --fs-12: 12px;
+    --fs-14: 14px;
+    --fs-16: 16px;
+    --fs-18: 18px;
+    --fs-20: 20px;
+    --fs-24: 24px;
+    --fs-28: 28px;
+    --fs-32: 32px;
+    --fs-36: 36px;
+    --fs-38: 38px;
+    --fw-400: 400;
+    --fw-500: 500;
+    --fw-600: 600;
+    --fw-700: 700;
+    --lh-single: 1;
+    --lh-tight: 1.2;
+    --lh-compact: 1.4;
+    --lh-normal: 1.6;
+    --lh-relaxed: 1.8;
+    --ls-small: 0.5px;
+    --ls-medium: 0.8px;
+    --ls-large: 1px;
+    --sidebar-width: clamp(300px, 15vw, 340px);
+
+    /* 반응형 제목 — 본문 및 아이콘 크기 변수와 분리 */
+    --title-profile: clamp(1.5rem, calc(1.3rem + 0.15vw), 1.75rem);
+    --title-slogan: clamp(1rem, calc(0.85rem + 0.17vw), 1.125rem);
+    --title-section: clamp(1.25rem, calc(1rem + 0.32vw), 1.5rem);
+    --title-card: clamp(1rem, calc(0.85rem + 0.25vw), 1.25rem);
+    --title-project: clamp(1.75rem, calc(1.25rem + 0.8vw), 2.375rem);
+    --anchor-offset: 200px;
+}
+
+/* ==============================
+   02. 전체 디자인 설정
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-family);
+}
+
+button, input, select, textarea {
+    font-family: var(--font-family);
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 스크롤바 너비 */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+/* 스크롤바 배경 */
+::-webkit-scrollbar-track {
+    background: var(--transparent);
+}
+
+/* 스크롤바 막대 */
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar);
+    border-radius: 10px;
+}
+
+/* 마우스를 올렸을 때 */
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--line);
+}
+
+/* 스크롤바 상하 화살표 제거 */
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* 좌측 사이드바 스크롤바 여백 */
+
+.sidebar::-webkit-scrollbar {
+    width: 11px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--line);
+    border-radius: 10px;
+
+    border-right: 6px solid var(--transparent);
+    background-clip: padding-box;
+}
+
+/* ==============================
+   03. 좌측 사이드바
+============================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    padding: 38px 38px;
+
+    background-color: var(--sidebar);
+
+    overflow-y: auto;
+}
+
+/* 프로필 사진 */
+
+.profile-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+/* 이름 */
+
+.profile-name {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 14px;
+    margin-bottom: 16px;
+}
+
+.profile-name h1 {
+    font-size: var(--title-profile);
+    font-weight: var(--fw-700);
+}
+
+.profile-name span {
+    font-size: var(--fs-14);
+    color: var(--primary);
+}
+
+/* 자기소개 */
+
+.intro {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    line-height: var(--lh-normal);
+}
+
+.position {
+    font-weight: var(--fw-600);
+    margin-bottom: 10px;
+}
+
+/* 구분선 */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--primary) ;
+    margin: 30px 0;
+}
+
+/* 사이드바 소제목 */
+
+.sidebar h3 {
+    font-size: var(--fs-14);
+    font-weight: var(--fw-700);
+    margin-bottom: 16px;
+}
+
+.contact strong {
+    font-weight: var(--fw-600);
+}
+
+/* 카테고리 영역 */
+
+.skill-group {
+    margin-top: 18px;
+}
+
+/* 카테고리 제목 */
+
+.skill-group h4 {
+    color: var(--primary);
+
+    font-size: var(--fs-12);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-small);
+
+    margin: 0 0 12px;
+}
+
+/* 카테고리 사이 간격 */
+
+.skill-group + .skill-group {
+    margin-top: 24px;
+}
+
+/* 개별 프로그램 */
+
+.skill {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* 프로그램 이름 */
+
+.skill span {
+    width: 48px;
+    flex-shrink: 0;
+
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-400);
+
+    text-align: left;
+}
+
+/* 숙련도 그래프 배경 */
+
+.skill-bar {
+    flex: 1;
+    height: 6px;
+
+    background-color: var(--secondary);
+
+    overflow: hidden;
+}
+
+/* 숙련도 그래프 채움 */
+
+.skill-fill {
+    height: 100%;
+
+    background-color: var(--primary);
+}
+
+/* 연락처 */
+
+.contact {
+    margin-top: 32px;
+}
+
+.contact p {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   04. 우측 메인 콘텐츠
+============================== */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 0px 44px 80px;
+    min-height: 100vh;
+}
+
+/* 상단 헤더 */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+
+    margin-bottom: 72px;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: var(--background);
+
+    padding-top: 48px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+/* 상단 메뉴 */
+
+nav {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+nav a {
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+    color: var(--primary);
+}
+
+nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* 메인 타이틀 */
+
+.main-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin-left: auto;
+    text-align: right;
+}
+
+.main-title h2 {
+    font-size: var(--title-slogan);
+    font-weight: var(--fw-700);
+    line-height: var(--lh-normal);
+}
+
+.main-title p {
+    font-size: var(--fs-12);
+    color: var(--primary);
+    line-height: var(--lh-normal);
+    margin-top: 3px;
+}
+
+/* ==============================
+   05. 콘텐츠 영역
+============================== */
+
+section {
+    margin-bottom: 100px;
+    scroll-margin-top: var(--anchor-offset);
+}
+
+.section-number {
+    display: block;
+    font-size: var(--fs-16);
+    font-weight: var(--fw-700);
+    color: var(--primary);
+}
+
+section h2 {
+    font-size: var(--title-section);
+    font-weight: var(--fw-700);
+    margin-top: 4px;
+}
+
+/* 프로젝트 카드 전체 배치 */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* 개별 프로젝트 카드 */
+
+.project-card {
+    background-color: var(--sidebar);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 프로젝트 대표 이미지 */
+
+.project-thumbnail {
+    width: 100%;
+    aspect-ratio: 7 / 3;
+
+    background-color: var(--sidebar);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 프로젝트별 이미지 연결 */
+
+.project01 {
+    background-image: url("images/project01.png");
+}
+
+.project02 {
+    background-image: url("images/project02.png");
+}
+
+.project03 {
+    background-image: url("images/project03.png");
+}
+
+/* 프로젝트 하단 설명 영역 */
+
+.project-info {
+    background-color: var(--white);
+    color: var(--text);
+
+    border-top: 1px solid var(--border);
+
+    padding: 24px 20px;
+    min-height: 120px;
+
+    flex: 1;
+}
+
+/* 프로젝트 넘버링 */
+
+.project-number {
+    display: block;
+
+    color: var(--primary);
+
+    font-size: var(--fs-12);
+    font-weight: var(--fw-600);
+    letter-spacing: var(--ls-medium);
+
+    margin-bottom: 8px;
+}
+
+/* 프로젝트 제목 및 날짜 */
+
+.project-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.project-heading h3 {
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+}
+
+.project-date {
+    font-size: var(--fs-14);
+    font-weight: var(--fw-400);
+    color: var(--primary);
+}
+
+/* 프로젝트 설명 */
+
+.project-info p {
+    font-size: var(--fs-14);
+    line-height: var(--lh-normal);
+    color: var(--text);
+}
+
+/* 마우스를 올렸을 때 효과 */
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px var(--shadow-color);
+}
+
+/* 분석 역량 카드 전체 배치 */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+
+    gap: 30px;
+    margin-top: 36px;
+}
+
+/* 개별 분석 역량 카드 */
+
+.tool-group {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 24px;
+    min-height: 220px;
+
+    color: var(--primary);
+}
+
+/* 카드 상단 헤더 */
+
+.tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 12px;
+    min-height: 60px;
+
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+/* 카드 제목 영역 */
+
+.tool-heading {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    min-width: 0;
+}
+
+/* 영문 소제목 */
+
+.tool-subtitle {
+    color: var(--primary);
+
+    font-size: var(--fs-12);
+    font-weight: var(--fw-600);
+    letter-spacing: var(--ls-medium);
+    line-height: var(--lh-compact);
+}
+
+/* 국문 제목 */
+
+.tool-heading h3 {
+    color: var(--primary);
+
+    font-size: var(--title-card);
+    font-weight: var(--fw-700);
+    line-height: var(--lh-tight);
+}
+
+/* 우측 넘버링 */
+
+.tool-number {
+    color: var(--line);
+
+    font-size: var(--fs-36);
+    font-weight: var(--fw-600);
+    line-height: var(--lh-single);
+
+    flex-shrink: 0;
+}
+
+/* 분석 역량 태그 전체 배치 */
+
+.tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+
+    gap: 8px;
+}
+
+/* 개별 태그 디자인 */
+
+.tool-tag {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    align-items: center;
+
+    background-color: var(--border);
+    color: var(--primary);
+
+    padding: 8px 12px;
+    border-radius: 6px;
+
+    font-size: var(--fs-14);
+    font-weight: var(--fw-500);
+    line-height: var(--lh-compact);
+}
+
+/* ==============================
+   06. 학력 · 수상 · 활동 타임라인
+============================== */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--timeline-gap);
+    margin-top: 36px;
+
+    --date-width: 220px;
+    --timeline-color: var(--line);
+    --timeline-gap: 22px;
+    --dot-size: 10px;
+    --dot-top: 20px;
+}
+
+/* 개별 타임라인 항목 */
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: var(--date-width) minmax(0, 1fr);
+
+    position: relative;
+    min-height: 100px;
+}
+
+/* 날짜 영역 */
+
+.timeline-date {
+    padding-top: 8px;
+    padding-right: 24px;
+
+    color: var(--primary);
+
+    font-size: var(--fs-20);
+    font-weight: var(--fw-500);
+}
+
+/* 활동 내용 영역 */
+
+.timeline-content {
+    position: relative;
+
+    padding: 8px 0 8px 26px;
+
+    border-left: none;
+}
+
+/* 원형 포인트 */
+
+.timeline-content::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: var(--dot-top);
+
+    width: var(--dot-size);
+    height: var(--dot-size);
+
+    background-color: var(--timeline-color);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+}
+
+/* 원형 포인트 사이 연결선 */
+
+.timeline-item:not(:last-child) .timeline-content::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: var(--dot-top);
+
+    width: 1px;
+    height: calc(100% + var(--timeline-gap));
+
+    background-color: var(--timeline-color);
+
+    transform: translateX(-50%);
+
+    z-index: 1;
+}
+
+/* 활동 제목 */
+
+.timeline-content h3 {
+    color: var(--primary);
+
+    font-size: var(--title-card);
+    font-weight: var(--fw-600);
+    line-height: var(--lh-tight);
+
+    margin-bottom: 8px;
+}
+
+/* 활동 상세 설명 */
+
+.timeline-content p {
+    color: var(--primary);
+
+    font-size: var(--fs-16);
+    line-height: var(--lh-normal);
+}
+
+/* 반응형 디자인 */
+
+/* 좁은 데스크톱: 카드 가독성 확보 */
+@media (max-width: 1500px) {
+    .project-grid, .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .top-header nav { gap: 24px; }
+}
+
+@media (max-width: 1200px) {
+    .top-header {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+    .tools-grid {
+        gap: 20px;
+    }
+
+    .tool-group {
+        padding: 20px;
+    }
+
+    .tool-heading h3 {
+        font-size: var(--fs-16);
+    }
+
+    .tool-number {
+        font-size: var(--fs-32);
+    }
+
+    .tool-tag {
+        padding: 7px 10px;
+    }
+
+}
+
+.mobile-header {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .profile-image {
+        max-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 100px 24px 24px;
+    }
+
+    .top-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .top-header nav {
+        gap: 16px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-info {
+        padding: 20px 16px;
+    }
+
+    .project-heading h3 {
+        font-size: var(--fs-16);
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tool-group {
+        padding: 20px;
+        min-height: auto;
+    }
+
+    .tool-header {
+        min-height: auto;
+    }
+
+    .tool-heading h3 {
+        font-size: var(--fs-18);
+    }
+
+    .tool-number {
+        font-size: var(--fs-32);
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .timeline-date {
+        font-size: var(--fs-14);
+        padding: 0 0 0 16px;
+    }
+
+    .timeline-content {
+        padding-left: 16px;
+    }
+
+    .timeline-content h3 {
+        font-size: var(--fs-16);
+    }
+
+    .timeline-content p {
+        font-size: var(--fs-14);
+    }
+
+    .timeline-item:not(:last-child) .timeline-content::after {
+        display: block;
+        height: calc(100% + var(--timeline-gap) + 25px);
+    }
+
+    .top-header { padding-top: 24px; position: static; }
+    section { scroll-margin-top: 24px; }
+
+    /* 모바일 헤더 */
+
+    .mobile-header {
+        display: block;
+
+        width: 100%;
+        padding: 32px 24px 20px;
+
+        background-color: var(--background);
+    }
+
+    /* 메인 슬로건 */
+
+    .mobile-title {
+        display: block;
+        padding: 0;
+        margin-bottom: 60px;
+
+        text-align: right;
+    }
+
+    .mobile-title h2 {
+        font-size: var(--fs-18);
+        font-weight: var(--fw-700);
+        color: var(--text);
+
+        line-height: 1.5;
+    }
+
+    .mobile-title p {
+        margin-top: 8px;
+
+        font-size: var(--fs-12);
+        color: var(--primary);
+
+        line-height: 1.6;
+    }
+
+    /* 모바일 목차 */
+
+    .mobile-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        align-items: center;
+
+        width: 100%;
+        gap: 6px;
+
+        padding-bottom: 0;
+
+        border-bottom: none;
+    }
+
+    .mobile-nav a {
+        font-size: clamp(9px, 2.8vw, 14px);
+        font-weight: var(--fw-600);
+        color: var(--primary);
+
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    /* 기존 PC용 헤더 숨김 */
+
+    .top-header:has(.main-nav) {
+        display: none;
+    }
+
+}
+
+/* 키보드 및 모션 접근성 */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}

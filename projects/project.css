@@ -1,0 +1,878 @@
+/* 공통 색상 및 폰트 변수는 ../style.css에서 상속합니다. */
+
+/* ==============================
+   01. 상세 페이지 공통 설정
+============================== */
+
+.project-detail {
+    overflow-wrap: anywhere;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    --summary-gap: 40px;
+    --detail-content-width: calc((100% - var(--summary-gap)) * 0.6);
+}
+
+/* ==============================
+   02. 상단 돌아가기 메뉴
+============================== */
+
+.back-link {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-600);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--text);
+}
+
+/* ==============================
+   03. 프로젝트 타이틀
+============================== */
+
+/* 프로젝트 수상 및 분류 */
+
+.project-category {
+    display: inline-block;
+    background-color: var(--sidebar);
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-700);
+    padding: 6px 12px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* 메인 타이틀 */
+
+.project-detail h1 {
+    color: var(--text);
+    font-size: var(--title-project);
+    font-weight: var(--fw-700);
+    line-height: var(--lh-normal);
+
+    margin: 0;
+}
+
+/* 서브 타이틀 */
+
+.project-detail .subtitle {
+    color: var(--primary);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-400);
+    line-height: var(--lh-compact);
+
+    margin: 0 0 30px;
+}
+
+/* ==============================
+   04. 프로젝트 상단 레이아웃
+============================== */
+
+.project-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+    align-items: start;
+
+    gap: var(--summary-gap);
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+
+/* 좌측 발표자료 영역 */
+
+.presentation-area {
+    width: 100%;
+    min-width: 0;
+}
+
+/* 우측 기본 정보 영역 */
+
+.project-meta {
+    min-width: 0;
+    padding-top: 5px;
+}
+
+/* ==============================
+   05. 발표자료 슬라이드
+============================== */
+
+.presentation {
+    width: 100%;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+/* 발표자료 이미지 */
+
+.slide-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background-color: var(--white);
+    overflow: hidden;
+}
+
+.slide-stage img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 슬라이드 이동 버튼 영역 */
+
+.slide-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 24px;
+
+    border-top: 1px solid var(--border);
+}
+
+/* 좌우 화살표 버튼 */
+
+.slide-controls button {
+    width: 36px;
+    height: 36px;
+
+    background-color: var(--transparent);
+    color: var(--primary);
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: var(--fs-18);
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.slide-controls button:hover:not(:disabled) {
+    background-color: var(--background);
+}
+
+.slide-controls button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* 페이지 번호 */
+
+#slide-count {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-600);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 페이지 이동 슬라이더 */
+
+.slide-progress {
+    padding: 0 24px 18px;
+}
+
+#slide-range {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* PDF 원본 보기 링크 */
+
+.presentation-link {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 12px;
+}
+
+.presentation-link a {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    text-decoration: none;
+}
+
+.presentation-link a:hover {
+    text-decoration: underline;
+}
+
+/* PERIOD / TYPE / TOOLS / DATA */
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    row-gap: 24px;
+}
+
+/* 개별 정보 항목 */
+
+.project-meta .meta-item {
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+/* 영문 항목명 */
+
+.meta-label {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-large);
+
+    margin-bottom: 8px;
+}
+
+/* 항목별 내용 */
+
+.meta-item p {
+    color: var(--primary);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-500);
+    line-height: var(--lh-relaxed);
+
+    margin: 0;
+}
+
+/* ROLE 영역 */
+
+.role-area {
+    border-top: 1px solid var(--border);
+
+    margin-top: 28px;
+    padding-top: 24px;
+}
+
+.role-area h3 {
+    color: var(--primary);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+
+    margin: 0 0 10px;
+}
+
+.role-area p {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    line-height: var(--lh-relaxed);
+
+    margin: 0;
+}
+
+/* ==============================
+   06. 상세 콘텐츠 단락
+============================== */
+
+.detail-section {
+    margin-top: 100px;
+    margin-bottom: 80px;
+}
+
+/* 단락 번호 */
+
+.detail-section-number {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-large);
+
+    margin-bottom: 10px;
+}
+
+/* 단락 제목 */
+
+.detail-section h2 {
+    color: var(--text);
+    font-size: var(--title-section);
+    font-weight: var(--fw-700);
+
+    margin-bottom: 50px;
+}
+
+/* 단락 본문 */
+
+.detail-section p {
+    color: var(--primary);
+    font-size: var(--fs-16);
+    line-height: var(--lh-relaxed);
+}
+
+/* ==============================
+   07. 프로젝트 개요
+============================== */
+
+.overview-content {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    width: var(--detail-content-width);
+
+    gap: 28px;
+}
+
+.overview-item h3 {
+    color: var(--primary);
+
+    font-size: var(--fs-16);
+    font-weight: var(--fw-700);
+
+    margin: 0 0 12px;
+}
+
+.overview-item p {
+    color: var(--text);
+
+    font-size: var(--fs-16);
+    font-weight: var(--fw-400);
+    line-height: var(--lh-relaxed);
+
+    word-break: keep-all;
+    margin: 0;
+}
+
+/* 콘텐츠 전체 너비 */
+
+.methodology-content {
+    width: var(--detail-content-width);
+    margin-top: 40px;
+}
+
+/* ==============================
+   08. 세부 단락 공통 설정
+============================== */
+
+.methodology-item {
+    margin-bottom: 28px;
+}
+
+.methodology-item h3 {
+    color: var(--primary);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+    margin: 0 0 12px;
+}
+
+.methodology-item p {
+    color: var(--text);
+    font-size: var(--fs-14);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+/* ==============================
+   09. 분석 프로세스
+============================== */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.process-item {
+    background-color: var(--sidebar);
+    border-radius: 8px;
+
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.process-item span {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-large);
+
+    margin-bottom: 6px;
+}
+
+.process-item p {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-600);
+    margin: 0;
+}
+
+/* ==============================
+   10. 핵심 분석 지표
+============================== */
+
+.insight-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.metric-card {
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 20px;
+}
+
+.metric-label {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-600);
+
+    margin-bottom: 12px;
+}
+
+.metric-value {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-32);
+    font-weight: var(--fw-700);
+    line-height: var(--lh-tight);
+
+    margin-bottom: 8px;
+}
+
+.metric-card p {
+    color: var(--primary);
+    font-size: var(--fs-12);
+    line-height: var(--lh-normal);
+
+    margin: 0;
+}
+
+/* ==============================
+   11. 분석 결과 및 전략 제안
+============================== */
+
+.insight-strategy {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+/* 상단 제목 */
+
+.strategy-header,
+.strategy-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+
+    align-items: stretch;
+    gap: 10px;
+}
+
+.strategy-header {
+    margin-bottom: 4px;
+}
+
+.strategy-header span {
+    color: var(--primary);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-large);
+}
+
+.strategy-header h4 {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-600);
+
+    margin: 4px 0 8px;
+}
+
+/* 분석 결과 및 전략 공통 설정 */
+
+.finding-box,
+.strategy-box {
+    display: flex;
+    align-items: center;
+
+    padding: 16px;
+
+    border-radius: 8px;
+
+    font-size: var(--fs-14);
+    line-height: var(--lh-normal);
+}
+
+/* 좌측 분석 결과 */
+
+.finding-box {
+    background-color: var(--white);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+}
+
+/* 중앙 화살표 */
+
+.strategy-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--secondary);
+    font-size: var(--fs-20);
+}
+
+/* 우측 전략 제안 */
+
+.strategy-box {
+    background-color: var(--sidebar);
+    color: var(--primary);
+
+    font-weight: var(--fw-600);
+}
+
+/* ==============================
+   12. 핵심 결론
+============================== */
+
+.key-takeaway {
+    background-color: var(--sidebar);
+    border-radius: 8px;
+
+    padding: 20px 24px;
+    margin-top: 24px;
+}
+
+.key-takeaway span {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-large);
+
+    margin-bottom: 8px;
+}
+
+.key-takeaway p {
+    color: var(--text);
+    font-size: var(--fs-14);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+}
+
+/* ==============================
+   13. 프로젝트 회고 및 한계점
+============================== */
+
+.reflection-content {
+    width: var(--detail-content-width);
+}
+
+/* 회고 항목 */
+
+.reflection-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+
+    gap: 20px;
+    padding: 24px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.reflection-item:first-child {
+    padding-top: 0;
+}
+
+.reflection-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* 좌측 번호 */
+
+.reflection-number {
+    color: var(--secondary);
+
+    font-size: var(--fs-28);
+    font-weight: var(--fw-600);
+    line-height: var(--lh-tight);
+}
+
+/* 영문 소제목 */
+
+.reflection-label {
+    display: block;
+
+    color: var(--primary);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-700);
+    letter-spacing: var(--ls-large);
+
+    margin-bottom: 6px;
+}
+
+/* 한글 소제목 */
+
+.reflection-info h3 {
+    color: var(--primary);
+
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+
+    margin: 0 0 12px;
+}
+
+/* 본문 */
+
+.reflection-info p {
+    color: var(--text);
+
+    font-size: var(--fs-14);
+    line-height: var(--lh-relaxed);
+
+    margin: 0;
+}
+
+/* ==============================
+   14. 프로젝트 산출물
+============================== */
+
+.deliverables-content {
+    width: var(--detail-content-width);
+}
+
+.deliverables-description {
+    color: var(--text);
+    font-size: var(--fs-14);
+    line-height: var(--lh-relaxed);
+
+    margin: 0 0 20px;
+}
+
+/* 산출물 링크 카드 */
+
+.deliverable-card {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+    padding: 20px 24px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* 산출물 링크 카드 사이 간격 */
+
+.deliverable-card + .deliverable-card {
+    margin-top: 5px;
+}
+
+/* GitHub 아이콘 */
+
+.deliverable-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    background-color: var(--background);
+    color: var(--primary);
+
+    border-radius: 10px;
+}
+
+/* 산출물 제목 및 설명 */
+
+.deliverable-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.deliverable-info h3 {
+    color: var(--text);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+
+    margin: 0 0 6px;
+}
+
+.deliverable-info p {
+    color: var(--primary);
+    font-size: var(--fs-14);
+    line-height: var(--lh-normal);
+
+    margin: 0;
+}
+
+/* 우측 화살표 */
+
+.deliverable-arrow {
+    color: var(--primary);
+    font-size: var(--fs-24);
+
+    transition: transform 0.2s ease;
+}
+
+/* 마우스를 올렸을 때 */
+
+.deliverable-card:hover {
+    background-color: var(--background);
+    border-color: var(--secondary);
+}
+
+.deliverable-card:hover .deliverable-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* 원형 솔리드 SVG — 기존 아이콘 크기 유지 */
+.deliverable-icon.filled-icon {
+    background-color: var(--transparent);
+}
+.deliverable-icon.filled-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+/* 좁은 데스크톱 및 태블릿: 상세 본문 가용 너비 확보 */
+@media (max-width: 1500px) {
+    .project-detail { --detail-content-width: 100%; }
+}
+@media (max-width: 1200px) {
+    .project-summary { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 반응형 디자인 */
+
+@media (max-width: 768px) {
+
+    /* 발표자료 및 기본 정보 세로 배치 */
+
+    .project-summary {
+        gap: 24px;
+    }
+
+    /* 콘텐츠 단락 간격 */
+
+    .detail-section {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    .overview-content {
+        gap: 24px;
+    }
+
+    .insight-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-header {
+        display: none;
+    }
+
+    .strategy-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .strategy-arrow {
+        transform: rotate(90deg);
+    }
+
+    .insight-strategy {
+        gap: 24px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reflection-item {
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .deliverable-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    /* 모바일 프로젝트 제목 크기 */
+
+    .project-detail h1 {
+        font-size: clamp(18px, 5vw, 24px);
+        line-height: 1.4;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    /* 슬로건과 돌아가기 버튼 간격 */
+
+    .mobile-project-header .mobile-title {
+        margin-bottom: 40px;
+    }
+
+    /* 메인 페이지로 돌아가기 */
+
+    .mobile-back-link {
+        display: block;
+
+        font-size: var(--fs-14);
+        color: var(--primary);
+        text-decoration: none;
+        text-align: left;
+    }
+
+    /* 기존 PC용 헤더 숨김 */
+
+    .top-header {
+        display: none;
+    }
+
+    /* 프로필과 프로젝트 본문 사이 여백 */
+
+    .main-content {
+        padding-top: 40px;
+    }
+
+}
